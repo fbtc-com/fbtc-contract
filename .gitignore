@@ -6,6 +6,7 @@ broadcast
 Counter*
 .github
 .env
+docs
 
 .python-version
 __pycache__

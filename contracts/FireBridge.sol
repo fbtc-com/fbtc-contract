@@ -191,7 +191,7 @@ contract FireBridge is BridgeStorage, BasePausableUpgradeable {
         emit FeeRecipientSet(_feeRecipient);
     }
 
-    function addDstChains(bytes32[] memory _dstChains) external onlyOwner {
+    function addDstChains(bytes32[] memory _dstChains) external virtual onlyOwner {
         for (uint i = 0; i < _dstChains.length; i++) {
             bytes32 _dstChain = _dstChains[i];
             require(
@@ -334,7 +334,7 @@ contract FireBridge is BridgeStorage, BasePausableUpgradeable {
         bytes32 _targetChain,
         bytes memory _targetAddress,
         uint256 _amount
-    ) public whenNotPaused returns (bytes32 _hash, Request memory _r) {
+    ) public virtual whenNotPaused returns (bytes32 _hash, Request memory _r) {
         // Check request.
         require(_amount > 0, "Invalid amount");
         require(dstChains.contains(_targetChain), "Target chain not allowed");
@@ -377,7 +377,7 @@ contract FireBridge is BridgeStorage, BasePausableUpgradeable {
         uint256 _targetChainId,
         address _targetAddress,
         uint256 _amount
-    ) external returns (bytes32 _hash, Request memory _r) {
+    ) external virtual returns (bytes32 _hash, Request memory _r) {
         return
             addCrosschainRequest(
                 bytes32(_targetChainId),
@@ -467,7 +467,7 @@ contract FireBridge is BridgeStorage, BasePausableUpgradeable {
     /// @param r The full cross-chain request.
     function confirmCrosschainRequest(
         Request memory r
-    ) external onlyMinter whenNotPaused {
+    ) external virtual onlyMinter whenNotPaused {
         // Check request.
         require(r.amount > 0, "Invalid request amount");
         require(r.dstChain == chain(), "Dst chain not match");
@@ -568,7 +568,7 @@ contract FireBridge is BridgeStorage, BasePausableUpgradeable {
     }
 
     /// @notice Get qualified user information.
-    function getValidDstChains() external view returns (bytes32[] memory) {
+    function getValidDstChains() external virtual view returns (bytes32[] memory) {
         return dstChains.values();
     }
 
